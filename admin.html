@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rabbit Hole — панель владельца</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#120e0b;--card:#1b1510;--fg:#F0E6D4;--muted:#b3a794;--line:rgba(240,230,212,.13);--acc:#e3b67d;--acc-fg:#1a130d;--soft:rgba(227,182,125,.14);--warn:#e3b67d;--warn-bg:rgba(227,182,125,.12);--gold:linear-gradient(135deg,#efcd9f,#b98a52);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0 0 8px}
+h2{font-size:1.5rem}h3{font-size:1.1rem}
+a{color:var(--acc)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px 40px}
+.demo{background:var(--warn-bg);color:var(--warn);text-align:center;font-size:.85rem;padding:6px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:20px}
+.logo{font-family:Manrope,system-ui,sans-serif;font-weight:600;display:inline-flex;align-items:center;gap:9px}
+.lg{width:30px;height:30px;color:var(--acc);flex:none}
+.tab{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:8px 12px;font:inherit;font-weight:500;cursor:pointer}
+.tab.on{color:var(--fg);border-color:var(--acc)}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--acc);color:var(--acc-fg);border:0;border-radius:10px;padding:10px 16px;font-weight:600}
+.btn.sm{padding:6px 12px;font-size:.9rem}
+.btn.bad{background:transparent;color:var(--warn);border:1px solid var(--warn)}
+.ic{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;width:34px;height:34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.res{display:grid;gap:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.muted{color:var(--muted)}.legend{font-size:.8rem;color:var(--muted);margin-top:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:.75rem;min-width:780px}
+td,th{border:1px solid var(--line);padding:0;text-align:center;min-width:24px;height:28px}
+th.h{min-width:72px;text-align:left;padding:0 6px;font-weight:500}
+td{cursor:pointer}td.past{opacity:.4}
+td.c-ok{background:var(--acc)}td.c-pn{background:var(--warn)}td.c-blk{background:var(--muted)}
+label{display:block;margin-top:10px;font-size:.9rem}
+.fg label{display:flex;flex-direction:column;gap:4px}
+.fg input,.fg select{width:100%;min-height:40px}
+input,select{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);max-width:100%}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 12px}
+.hide{display:none!important}
+body{background:radial-gradient(900px 400px at 85% -5%,rgba(227,182,125,.09),transparent 70%) no-repeat,var(--bg)}
+h2{font-size:clamp(1.6rem,4vw,2.1rem);font-weight:800}
+.card{border-radius:20px}
+.btn{background:var(--gold);border-radius:99px;padding:11px 22px;font-weight:700}
+.btn.sm{padding:8px 16px}
+.btn.bad{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.logo{font-weight:700}.logo .lg{width:42px;height:42px;color:var(--acc);flex:none}
+.tab{font-weight:600}
+td.c-ok{background:#4f8a63}td.c-pn{background:var(--acc)}td.c-blk{background:#6b5f52}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="gate" class="card" style="max-width:420px;margin:48px auto;text-align:center">
+<h2>Панель владельца</h2><p class="muted">Rabbit Hole, Шерегеш</p>
+<input type="password" id="pw" placeholder="Пароль" autocomplete="current-password" style="width:100%;margin-bottom:12px">
+<button class="btn" id="login">Войти</button><div class="legend">Показная версия: подойдёт любой пароль.</div><div class="legend" id="ge"></div>
+</div>
+
+<div id="app" class="hide">
+<div class="top"><span class="logo"><svg class="lg" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M7 20 15 10 20 16 26 7 33 17 36 13 41 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="26" cy="33" rx="7.5" ry="5.5" fill="currentColor"/><ellipse cx="22" cy="25" rx="1.8" ry="6" transform="rotate(-18 22 25)" fill="currentColor"/><ellipse cx="28" cy="23" rx="1.8" ry="6" transform="rotate(35 28 29)" fill="currentColor"/><g fill="none" stroke="var(--bg)" stroke-width="1.2" stroke-linecap="round"><circle cx="22.6" cy="32.5" r="3"/><circle cx="29.4" cy="32.5" r="3"/><path d="M25.6 32.2Q26 31.6 26.4 32.2"/></g><circle cx="22.6" cy="32.5" r=".8" fill="var(--bg)"/><circle cx="29.4" cy="32.5" r=".8" fill="var(--bg)"/></svg>Rabbit Hole · панель</span>
+<div><button class="tab on" data-t="req">Заявки <span id="cnt"></span></button><button class="tab" data-t="cal">Календарь</button><button class="tab" data-t="price">Цены</button></div><button class="btn sm bad" id="rst">Сбросить демо</button> <button class="btn sm bad" id="out">Выйти</button></div>
+
+<section id="v-req">
+<h2>Заявки</h2><div id="pend" class="res"></div>
+</section>
+
+<section id="v-cal" class="hide">
+<h2>Календарь</h2>
+<div class="row" style="margin:0 0 10px"><button class="ic" id="pv" aria-label="Назад">‹</button><b id="cl"></b><button class="ic" id="nx" aria-label="Вперёд">›</button></div>
+<div class="scroll card"><table id="occ"></table></div>
+<div class="legend"><span style="color:#4f8a63">■</span> подтверждено &nbsp; <span style="color:var(--acc)">■</span> ждёт ответа &nbsp; <span style="color:#6b5f52">■</span> блокировка. Нажмите на занятую ячейку, чтобы увидеть детали, или на свободную, чтобы добавить бронь.</div>
+<div id="det" class="card hide" style="margin-top:12px"></div>
+<div class="card" style="margin-top:18px"><h3>Добавить вручную</h3>
+<div class="fg">
+<label>Что<select id="mk"><option value="ok">Бронь по звонку</option><option value="blk">Блокировка (ремонт, личное)</option></select></label>
+<label>Домик<select id="mh"></select></label>
+<label>Заезд<input type="date" id="ma"></label>
+<label>Выезд<input type="date" id="mb"></label>
+<label>Имя или причина<input type="text" id="mn"></label>
+<label>Телефон<input type="tel" id="mp" placeholder="+7"></label></div>
+<div class="row"><button class="btn" id="madd">Добавить</button><span id="mm" class="muted"></span></div></div>
+</section>
+
+<section id="v-price" class="hide">
+<h2>Цены</h2><p class="muted">Цена за домик в сутки, не зависит от числа гостей. Выходные считаются как пятница и суббота (нужно подтвердить).</p>
+<div class="res" id="pr" style="margin-top:14px"></div>
+<div class="legend">Изменения цен сразу попадают на сайт.</div>
+</section>
+</div>
+</div>
+
+<script src="config.js"></script>
+<script src="demo-backend.js"></script>
+<script>
+
+const DAY=864e5,$=id=>document.getElementById(id);
+const now=new Date(),T=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/DAY);
+const P2={wd:8000,we:10000,sd:5000,se:6000,n1:20000,n2:15000,disc:10};
+const H=[{id:1,name:"Мини №4",cap:2,capl:"2 человека",P:{wd:5000,we:6000,sd:5000,se:6000,n1:13000,n2:9000,disc:5}},
+{id:2,name:"Семейный №3",cap:4,capl:"2+2",P:{wd:8000,we:10000,sd:5000,se:6000,n1:20000,n2:15000,disc:10}},
+{id:3,name:"Твин-хаус №1",cap:5,capl:"2+3",P:P2},{id:4,name:"Твин-хаус №2",cap:5,capl:"2+3",P:P2}];
+H.sort((a,b)=>[3,4,2,1].indexOf(a.id)-[3,4,2,1].indexOf(b.id));
+const dt=n=>new Date(n*DAY),f=n=>dt(n).toLocaleDateString("ru-RU",{day:"numeric",month:"short",timeZone:"UTC"}),ds=n=>dt(n).toISOString().slice(0,10);
+const np=(h,n)=>{const d=dt(n),m=d.getUTCMonth(),x=d.getUTCDate(),P=h.P;
+ if((m==11&&x==31)||(m==0&&x<=2))return P.n1;
+ if(m==0&&x>=3&&x<=8)return P.n2;
+ const we=d.getUTCDay()==5||d.getUTCDay()==6;
+ if(m>=10||m<=3){const p=we?P.we:P.wd;return(m==0&&x>=9)?Math.round(p*(100-P.disc)/1000)*10:p}
+ return we?P.se:P.sd};
+const total=(h,a,b)=>{let s=0;for(let n=a;n<b;n++)s+=np(h,n);return s};
+const rub=v=>v.toLocaleString("ru-RU")+" ₽";
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wait=m=>m<60?m+" мин":Math.floor(m/60)+" ч "+(m%60)+" мин";
+const hn=id=>H.find(x=>x.id==id);
+const API=(window.RH_API||"").replace(/\/$/,"");let TOK=localStorage.getItem("rh_tok")||"",B=[],wk=0;
+const call=async(p,o={})=>{const r=await fetch(API+p,{...o,headers:{"Content-Type":"application/json",Authorization:"Bearer "+encodeURIComponent(TOK)}});const d=await r.json().catch(()=>({}));if(r.status==401){logout();throw new Error("auth")}if(!r.ok)throw new Error(d.error||"Ошибка");return d};
+const post=(p,b)=>call(p,{method:"POST",body:JSON.stringify(b)});
+function logout(){TOK="";localStorage.removeItem("rh_tok");$("app").classList.add("hide");$("gate").classList.remove("hide")}
+async function load(){const d=await call("/api/admin");B=d.B;[1,2,3].forEach(i=>{if(d.P&&d.P[i])Object.assign(hn(i).P,d.P[i])});all()}
+const spa=x=>(x.bath||x.chan)?`<div>🔥 Хотят: ${[x.bath&&"баню",x.chan&&"чан"].filter(Boolean).join(" и ")}${x.wish?`. Пожелание: «${esc(x.wish)}»`:""}</div>`:"";
+const setSt=async(id,st)=>{try{await post("/api/admin/booking/"+id,{st});await load()}catch(e){alert(e.message)}};
+function pend(){const P=B.filter(x=>x.st=="pn");$("cnt").textContent=P.length?`(${P.length})`:"";
+ $("pend").innerHTML=P.length?"":`<div class="muted">Новых заявок нет.</div>`;
+ P.forEach(x=>{const h=hn(x.h),e=document.createElement("div");e.className="card";
+  e.innerHTML=`<b>${h.name}, ${f(x.from)} – ${f(x.to)}</b> <span class="muted">(${x.to-x.from} ноч.)</span><div>${esc(x.name)}, ${esc(x.phone)}, гостей: ${x.g}</div>${spa(x)}<div class="muted">По прайсу: ${rub(total(h,x.from,x.to))}. Ждёт ответа: ${wait(Math.floor((Date.now()-x.ts)/6e4))}</div><div class="row"><button class="btn sm">Подтвердить</button><button class="btn sm bad">Отклонить</button></div>`;
+  const [ok,no]=e.querySelectorAll("button");ok.onclick=()=>setSt(x.id,"ok");no.onclick=()=>setSt(x.id,"rx");
+  $("pend").appendChild(e)})}
+function cal(){const s=T+wk*28;$("cl").textContent=`${f(s)} – ${f(s+27)}`;$("pv").disabled=wk<=0;
+ let t="<tr><th class='h'></th>";for(let i=0;i<28;i++)t+=`<th>${dt(s+i).getUTCDate()}</th>`;t+="</tr>";
+ H.forEach(h=>{t+=`<tr><th class="h">${h.name}</th>`;for(let i=0;i<28;i++){const n=s+i,x=B.find(y=>y.h==h.id&&y.st!="rx"&&y.from<=n&&n<y.to);
+  t+=`<td data-h="${h.id}" data-n="${n}" ${x?`data-b="${x.id}"`:""} class="${x?"c-"+x.st:""}${n<T?" past":""}"></td>`}t+="</tr>"});
+ $("occ").innerHTML=t}
+$("occ").onclick=e=>{const c=e.target;if(!c.dataset.n)return;
+ if(c.dataset.b){const x=B.find(y=>y.id==+c.dataset.b),d=$("det");d.classList.remove("hide");
+  d.innerHTML=`<b>${hn(x.h).name}, ${f(x.from)} – ${f(x.to)}</b><div>${x.st=="blk"?"Блокировка: "+esc(x.name):esc(x.name)+", "+esc(x.phone)+(x.g?", гостей: "+x.g:"")}</div>${spa(x)}<div class="muted">${{ok:"Подтверждено",pn:"Ждёт ответа",blk:"Даты закрыты"}[x.st]}</div><div class="row"><button class="btn sm bad">Отменить</button></div>`;
+  d.querySelector("button").onclick=()=>{d.classList.add("hide");setSt(x.id,"rx")}}
+ else{$("mh").value=c.dataset.h;$("ma").value=ds(+c.dataset.n);$("mb").value=ds(+c.dataset.n+2);$("det").classList.add("hide");$("mn").focus()}};
+$("pv").onclick=()=>{wk--;cal()};$("nx").onclick=()=>{wk++;cal()};
+$("mh").innerHTML=H.map(h=>`<option value="${h.id}">${h.name}</option>`).join("");
+$("madd").onclick=async()=>{const h=+$("mh").value,a=Math.floor(Date.parse($("ma").value)/DAY),b=Math.floor(Date.parse($("mb").value)/DAY),m=$("mm");
+ if(!(a>=T)||!(b>a)){m.textContent="Проверьте даты: выезд позже заезда, заезд не в прошлом.";return}
+ try{await post("/api/admin/booking",{h,from:a,to:b,st:$("mk").value,name:$("mn").value.trim(),phone:$("mp").value.trim()});m.textContent="Добавлено.";$("mn").value=$("mp").value="";await load()}catch(e){m.textContent=e.message}};
+const G=[[3,4],[2],[1]];
+const KS=[["wd","Зима, будни"],["we","Зима, выходные"],["n1","31.12–03.01"],["n2","03.01–09.01"],["sd","Лето, будни"],["se","Лето, выходные"],["disc","Скидка 9–31 янв., %"]];
+function price(){$("pr").innerHTML=G.map(g=>{const h=hn(g[0]);return `<div class="card"><b>${g.map(i=>hn(i).name).join(" и ")}</b> <span class="muted">размещение ${h.capl}</span>${g.length>1?'<div class="legend">Цена общая для обоих домов.</div>':""}<div class="fg">${KS.map(([k,l])=>`<label>${l}<input type="number" min="0" step="${k=="disc"?1:100}" value="${h.P[k]}" data-i="${g[0]}" data-k="${k}"></label>`).join("")}</div></div>`}).join("")}
+let pt;$("pr").oninput=e=>{const i=+e.target.dataset.i,k=e.target.dataset.k;if(!(i&&k))return;hn(i).P[k]=Math.max(0,+e.target.value||0);
+ clearTimeout(pt);pt=setTimeout(()=>post("/api/admin/prices",{P:{1:hn(1).P,2:hn(2).P,3:hn(3).P}}).catch(e=>alert(e.message)),700)};
+function all(){pend();cal()}
+function tab(t){["req","cal","price"].forEach(k=>$("v-"+k).classList.toggle("hide",k!=t));
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.t==t));if(t=="price")price()}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+async function enter(){try{await load();$("gate").classList.add("hide");$("app").classList.remove("hide");$("ge").textContent=""}catch(e){if(e.message!="auth")$("ge").textContent="Нет связи с сервером: "+e.message}}
+$("login").onclick=async()=>{TOK=$("pw").value.trim();if(!TOK)return;localStorage.setItem("rh_tok",TOK);$("ge").textContent="";await enter();if($("app").classList.contains("hide")&&!$("ge").textContent)$("ge").textContent="Неверный пароль"};
+$("pw").onkeydown=e=>{if(e.key=="Enter")$("login").click()};
+$("out").onclick=logout;
+setInterval(()=>{if(TOK&&!document.hidden&&!$("app").classList.contains("hide")&&!document.activeElement.matches("input,select"))load().catch(()=>{})},30000);
+if(TOK)enter();
+</script>
+</body>
+</html>

@@ -1,2 +1,2 @@
-// Адрес вашего Cloudflare Worker (см. README.md). Без слэша в конце.
-window.RH_API = "https://rabbit-hole-api.ВАШ-ПОДДОМЕН.workers.dev";
+// Показная версия: данные хранятся в браузере. Для настоящего бэкенда здесь будет адрес воркера.
+window.RH_API = "demo:";
